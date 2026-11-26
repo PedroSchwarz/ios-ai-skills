@@ -2,16 +2,22 @@
 
 Private iOS/Swift skills for Claude Code, packaged as a plugin marketplace.
 
-## Install (once, available in every project)
-
-In Claude Code:
+## Install (global, every agent)
 
 ```
-/plugin marketplace add PedroSchwarz/ios-ai-skills
-/plugin install ios-skills@ios-ai-skills
+./scripts/link-skills.sh
 ```
 
-The repo is private, so this uses your local git credentials (SSH key or `gh auth login`).
+Symlinks every skill into the global skill folders, pointing at this checkout, so `git pull` updates them everywhere:
+
+| Folder | Used by |
+|---|---|
+| `~/.claude/skills` | Claude Code (CLI, desktop, IDE extensions) and Cursor, which reads it as user-level "claude" skills |
+| `~/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/skills` | Xcode's Claude agent |
+
+Re-run it after adding or renaming a skill; it removes links to skills that no longer exist and never touches real folders. Don't also link into `~/.cursor/skills`, or Cursor loads every skill twice.
+
+Alternative for Claude Code only: `/plugin marketplace add PedroSchwarz/ios-ai-skills` then `/plugin install ios-skills@ios-ai-skills`. Don't combine it with the links, or the skills load twice.
 
 ## Skills
 
@@ -26,9 +32,7 @@ Targets iOS 26+, Swift 6 language mode, Xcode 27. Each skill works on its own; w
 
 ## Update
 
-```
-/plugin marketplace update ios-ai-skills
-```
+`git pull` (linked installs) or `/plugin marketplace update ios-ai-skills` (plugin installs).
 
 Bump `version` in `.claude-plugin/plugin.json` when you change skills so installs pick up the new version.
 
