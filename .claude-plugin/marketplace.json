@@ -1,0 +1,13 @@
+{
+    "name": "ios-ai-skills",
+    "owner": {
+        "name": "Pedro Schwarz"
+    },
+    "plugins": [
+        {
+            "name": "ios-skills",
+            "source": "./",
+            "description": "My iOS/Swift skills"
+        }
+    ]
+}
